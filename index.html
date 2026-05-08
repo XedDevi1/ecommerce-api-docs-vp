@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>E-commerce Cloud API</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f9f9f9; color: #333; }
+        h1 { color: #2c3e50; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #34495e; color: white; }
+        .method { font-weight: bold; padding: 4px 8px; border-radius: 4px; color: white; }
+        .get { background-color: #3498db; }
+        .post { background-color: #2ecc71; }
+        .protected { color: #e74c3c; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>☁️ Cloud E-commerce REST API</h1>
+        <p>Projekt prezentujący dojrzałe, działające środowisko backendowe dla małego e-commerce. Aplikacja została napisana w <strong>Pythonie (FastAPI)</strong> z bazą danych <strong>PostgreSQL</strong>.</p>
+        
+        <h3>Funkcjonalności:</h3>
+        <ul>
+            <li>Architektura warstwowa i baza danych w podejściu Code-First</li>
+            <li>Pełna walidacja wejścia (Pydantic) z kodami HTTP 422 / 400 / 404</li>
+            <li>Autoryzacja za pomocą tokenów JWT</li>
+        </ul>
+
+        <h3>Dokumentacja interaktywna (Swagger)</h3>
+        <p>Po uruchomieniu API lokalnie, dokumentacja dostępna jest pod adresem: <a href="http://localhost:8000/docs" target="_blank">http://localhost:8000/docs</a></p>
+
+        <h3>Endpointy API</h3>
+        <table>
+            <tr>
+                <th>Metoda</th>
+                <th>Ścieżka</th>
+                <th>Opis</th>
+                <th>Dostęp</th>
+            </tr>
+            <tr>
+                <td><span class="method post">POST</span></td>
+                <td>/register</td>
+                <td>Rejestracja nowego użytkownika</td>
+                <td>Publiczny</td>
+            </tr>
+            <tr>
+                <td><span class="method post">POST</span></td>
+                <td>/login</td>
+                <td>Logowanie (zwraca token JWT)</td>
+                <td>Publiczny</td>
+            </tr>
+            <tr>
+                <td><span class="method get">GET</span></td>
+                <td>/products</td>
+                <td>Pobranie katalogu produktów</td>
+                <td>Publiczny</td>
+            </tr>
+            <tr>
+                <td><span class="method post">POST</span></td>
+                <td>/products</td>
+                <td>Dodanie nowego produktu</td>
+                <td>Publiczny</td>
+            </tr>
+            <tr>
+                <td><span class="method post">POST</span></td>
+                <td>/orders</td>
+                <td>Złożenie zamówienia na produkt</td>
+                <td class="protected">🔒 Wymaga Tokena JWT</td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>
